@@ -5,7 +5,6 @@ import logging
 import sys
 from typing import Callable
 
-from homeassistant.components.homeassistant import SERVICE_RELOAD_CONFIG_ENTRY
 from homeassistant.const import ATTR_STATE
 from homeassistant.core import Event, callback
 from homeassistant.helpers.device_registry import (
@@ -51,6 +50,9 @@ from ..data_processors.meter_processor import MeterProcessor
 from ..models.account_data import AccountData
 from .config_manager import ConfigManager
 from .rest_api import RestAPI
+
+# homeassistant.components.homeassistant.SERVICE_RELOAD_CONFIG_ENTRY is removed in HA 2028.2
+SERVICE_RELOAD_CONFIG_ENTRY = "reload_config_entry"
 
 _LOGGER = logging.getLogger(__name__)
 
